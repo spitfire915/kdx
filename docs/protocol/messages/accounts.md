@@ -331,7 +331,7 @@ Struct `SetAccount` (dynamic):<a id="sSetAccount"></a>
 If the login field is different, the server renames the account. If the new
 login already exists, it fails with 0x1000d. [510 Account Info](#m510) returns
 `admin` in `editor` before and after a 511 sent by `admin`. <!-- [O
-`captures/cli-accounts-classes.pcapng` frames 25, 27, 31] --> If that is the
+`captures/kdx-accounts.pcapng` frames 411, 412, 431] --> If that is the
 *last editor*, a client that sends a 510 record back unchanged asks for a rename
 to that editor's login, and gets 0x1000d when it exists. <!-- [I] --> The server
 keeps the creation and last-login times, sets the modified time, and replies
