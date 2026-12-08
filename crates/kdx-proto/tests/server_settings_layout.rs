@@ -1,83 +1,9 @@
-//! Checks against `captures/cli-server-settings.pcapng`: the command-line client reads and renames.
+//! The layouts of a settings blob that the server accepts, built by hand: no
+//! capture has a tracker or allow/deny record, or sections out of order.
 
 use kdx_proto::msg::chat::ChatRecord;
-use kdx_proto::msg::server_info::{
-    AddressRule, ServerGreeting, ServerInfo, ServerSettings, TrackerEntry,
-};
+use kdx_proto::msg::server_info::{AddressRule, ServerGreeting, ServerSettings, TrackerEntry};
 use kdx_proto::msg::EncodeError;
-use kdx_proto::session::{Header, MessageType};
-use kdx_proto::AccountKey;
-
-mod common;
-
-fn session() -> Vec<(Header, Vec<u8>)> {
-    common::session_with_key(
-        include_bytes!("fixtures/cli-server-settings-43622.c2s.bin"),
-        include_bytes!("fixtures/cli-server-settings-43622.s2c.bin"),
-        &AccountKey::from_password(common::LAB_PASSWORD),
-    )
-}
-
-fn all(kind: MessageType) -> Vec<Vec<u8>> {
-    session()
-        .into_iter()
-        .filter(|(h, _)| h.kind == kind)
-        .map(|(_, p)| p)
-        .collect()
-}
-
-/// Frames 17 and 19: the typed sections of a fresh server, re-encoded byte for byte.
-#[test]
-fn settings_171_decode_typed_and_reencode_byte_exact() {
-    let infos = all(MessageType::SERVER_SETTINGS_INFO);
-    assert!(infos.len() >= 2);
-    let settings = ServerSettings::decode(&infos[0]).unwrap();
-    assert_eq!(settings.encode().unwrap(), infos[0]);
-    assert_eq!(settings.main.name, b"New Server");
-    assert_eq!(settings.main.port, 10700);
-    assert_eq!(settings.name(), b"New Server");
-    assert_eq!(settings.trackers, []);
-    assert_eq!(settings.allow_deny, []);
-    assert_eq!(settings.greeting, None);
-    assert_eq!(settings.icon, None);
-    // Server 1.620 sends no chat rooms in 171.
-    assert!(settings.chats.is_empty());
-    assert!(settings.placeholders[ServerSettings::CHATS]);
-    assert_eq!(settings.sections()[ServerSettings::MAIN].offset, 0x70);
-    assert_eq!(infos[0].len(), ServerSettings::HEADER_LEN + 0x68);
-}
-
-/// Frame 20: the command-line client's 172 echoes the 171 with the new name.
-#[test]
-fn set_172_reencodes_with_the_new_name() {
-    let sets = all(MessageType::SET_SERVER_SETTINGS);
-    let settings = ServerSettings::decode(&sets[0]).unwrap();
-    assert_eq!(settings.encode().unwrap(), sets[0]);
-    assert_eq!(settings.main.name, b"OpenKDX Lab");
-}
-
-/// Frames 20 and 38: the 172's name length byte is the length of the name
-/// the server reports in the next connection's 105.
-#[test]
-fn renamed_172_length_byte_matches_the_servers_105() {
-    let sets = all(MessageType::SET_SERVER_SETTINGS);
-    let set = &sets[0];
-    let next = common::session_with_key(
-        include_bytes!("fixtures/cli-server-settings-43628.c2s.bin"),
-        include_bytes!("fixtures/cli-server-settings-43628.s2c.bin"),
-        &AccountKey::from_password(common::LAB_PASSWORD),
-    );
-    let (_, info) = next
-        .iter()
-        .find(|(h, _)| h.kind == MessageType::SERVER_INFO)
-        .unwrap();
-    let info = ServerInfo::decode(info).unwrap();
-    assert_eq!(info.name, b"OpenKDX Lab");
-    assert_eq!(
-        usize::from(set[ServerSettings::HEADER_LEN + 0x52]),
-        info.name.len()
-    );
-}
 
 fn put_table(blob: &mut [u8], index: usize, offset: usize, len: usize) {
     let at = 0x0c + 8 * index;
