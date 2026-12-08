@@ -28,12 +28,12 @@ The lab has been tested only on Ubuntu 24.04 under WSL2 with WSLg. `client`
 needs the WSLg X socket, and native Ubuntu may block unprivileged user
 namespaces through AppArmor.
 
-The server and tracker run natively. Haxial released Client 1.600, the
-reference client so far, only for Windows and Mac, so it needs Wine. The
-Linux client (`client linux`) is Client 1.620 beta 5: its about string reads
-"KDX 1.620", and it was built in December 2004, after 1.600. Its strings show
-the same features as 1.600, without the Windows tray options. It has not yet
-been run in the lab.
+The server, the tracker, and the default client run natively. The Linux
+client (`client`, or `client linux`) is Client 1.620 beta 5: its about string
+reads "KDX 1.620", and it was built in December 2004, after 1.600. Its strings
+show the same features as 1.600, without the Windows tray options. Haxial
+released Client 1.600 only for Windows and Mac, so `client win` runs it under
+Wine.
 
 Fetch the binaries first with `vendor/fetch` (see `vendor/MANIFEST.md`).
 
@@ -45,7 +45,8 @@ lab/kdx-lab up login-guest   # start the network and capture to captures/login-g
 lab/kdx-lab server           # foreground; console accepts: exit, quit, about, info, setport
 lab/kdx-lab server -d        # or detached, logging to lab/run/server.log
 lab/kdx-lab server win -d    # KDX Server 1.600 for Windows under Wine, logging to lab/run/server-win.log
-lab/kdx-lab client           # KDX Client 1.600 under Wine (or: client linux, for 1.620 beta 5)
+lab/kdx-lab client [linux]   # KDX Client 1.620 beta 5 for Linux
+lab/kdx-lab client win       # KDX Client 1.600 under Wine
 lab/kdx-lab client linux2    # a second 1.620 beta 5 with its own state in lab/run/client-linux2/
 lab/kdx-lab shell            # shell inside the lab network (nc, tshark, ss, python3 -I ...)
 lab/kdx-lab down             # stop capture, kill everything in the lab network
@@ -53,10 +54,12 @@ lab/kdx-lab down             # stop capture, kill everything in the lab network
 
 In the client, connect to `127.0.0.1` (or `0`). The default port is 10700.
 
-`up` also writes `captures/<scenario>.md`. Fill in its steps and observations,
-because a capture without its GUI steps is hard to interpret later. Use one
-scenario per feature you're exercising, and keep scenarios small. Add a row
-to the [capture index](../captures/README.md) for each new one.
+`up` also writes `captures/<scenario>.md`, with a header of placeholders. Fill
+in the header as the [capture notes](../captures/README.md#notes) describe, then
+the steps and observations, because a capture without its GUI steps is hard to
+interpret later. Use one scenario per feature you're exercising, and keep
+scenarios small. Add a row to the [capture index](../captures/README.md#index)
+for each new one.
 
 Two Linux clients share the lab's loopback, so only the first can listen for DCC
 on TCP 10600. The second logs a harmless error and can still call the first;
