@@ -257,7 +257,7 @@ Struct `MainSettings` (dynamic):<a id="sMainSettings"></a>
 | 0x2c | 12 | `u8[12]` | `ignored_2c` | Differs per server directory; probably an identifier. <!-- [I] --> |
 | 0x38 | 4 | `u32` | `total_outgoing_speed_limit` | Bytes per second. 0x5000, or 0 when off. 0xa8 in the blob. |
 | 0x3c | 22 | `u8[22]` | `ignored_3c` |  |
-| 0x52 | 1 | `u8` | `name_len` | 0xc2 in the blob. 0x0b in the 172 that sets the 11-byte name `OpenKDX Lab`; the 171 after it and the next connection's [105 Server Info](session.md#m105) read that name back in full. <!-- [O `captures/cli-server-settings.pcapng` frames 20, 23, 38] --> |
+| 0x52 | 1 | `u8` | `name_len` | 0xc2 in the blob. 0x0a in the 172 that sets the 10-byte name `Lab Server`, which the server answers with 173; the next login's [105 Server Info](session.md#m105) reads that name back in full. <!-- [O `captures/linux-server-settings.pcapng` frames 40, 41, 80] --> |
 | 0x53 | 1 | `u8` | `description_len` |  |
 | 0x54 | 1 | `u8` | `ignored_54` | 0. The server neither reads nor writes it. <!-- [S `FUN_08060268`, `FUN_0805f754`] --> |
 | 0x55 | 1 | `u8` | `address_len` |  |
@@ -342,9 +342,8 @@ still holds it.
 
 `kdx_proto::msg::server_info::ServerSettings` types sections 0, 1, 2, 3, 5 and
 7 and keeps the others as bytes. It re-encodes all six blobs of
-`captures/linux-server-settings.pcapng`, the [171 Server Settings Info](#m171)
-at frame 116 of `captures/probe.pcapng`, and every blob of
-`captures/cli-server-settings.pcapng` byte for byte.
+`captures/linux-server-settings.pcapng` and the [171 Server Settings
+Info](#m171) at frame 116 of `captures/probe.pcapng` byte for byte.
 
 ## <a id="m172"></a>172 Set Server Settings
 Initiator: Client. <!-- [S `FUN_0805f638`] -->
