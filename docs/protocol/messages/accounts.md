@@ -329,18 +329,20 @@ Struct `SetAccount` (dynamic):<a id="sSetAccount"></a>
 | 0x00 |  | [`Account`](#sAccount) | `account` | `editor` holds the current login. |
 
 If the login field is different, the server renames the account. If the new
-login already exists, it fails with 0x1000d. [510 Account Info](#m510) returns
-`admin` in `editor` before and after a 511 sent by `admin`. <!-- [O
-`captures/kdx-accounts.pcapng` frames 411, 412, 431] --> If that is the
-*last editor*, a client that sends a 510 record back unchanged asks for a rename
-to that editor's login, and gets 0x1000d when it exists. <!-- [I] --> The server
+login already exists, it fails with 0x1000d. The server stores the sender's
+login in `editor`, so in [510 Account Info](#m510) `editor` is the last editor,
+not the account. <!-- [S `FUN_08055ff4`, `FUN_08055e98`] --> It is `admin`
+before and after a [511 Set Account](#m511) sent by `admin`. <!-- [O
+`captures/kdx-accounts.pcapng` frames 411, 412, 431] --> So a client that sends
+a 510 record back unchanged asks to rename `admin` to the record's login, and
+gets 0x1000d because that login exists. <!-- [S `FUN_08055ff4`] --> The server
 keeps the creation and last-login times, sets the modified time, and replies
 with [1 Status](status.md#m1) success 0x1ff (frames 412 and 413). Users who are
 logged in to the account get the new login and privileges at once.
 
-An account record that is not padded to a multiple of 4 in [507 Create
-Account](#m507) or 511 probably gets [1 Status](status.md#m1) 0x1000a, corrupt
-data. <!-- [I] -->
+[507 Create Account](#m507) and [511 Set Account](#m511) need no padding after
+the record: the server pads the record that it stores to a multiple of 4.
+<!-- [S `FUN_08055928`, `FUN_08055ff4`] -->
 
 These are the errors:
 

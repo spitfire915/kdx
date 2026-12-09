@@ -27,7 +27,7 @@ one whose proof matches. The empty password is always tried.
 | `--password`, `-p` | A candidate account password |
 | `--export DIR` | Write each connection's reassembled streams to DIR, named by source port, for use as test fixtures |
 | `--audit` | After each payload, say whether its codec re-encodes it byte for byte |
-| `--inventory` | Print only a fenced list of every hello, proof, message and registration, one line per frame: `frame  direction  client -> server  what`. |
+| `--inventory` | Print only a fenced list of every hello, proof, message and registration, one line per frame: `frame  direction  client -> server  what`. The direction of a UDP registration is `C->T`, server to tracker, and its addresses are the sender's and the tracker's. A data header reads `414 Download File (D) data header, 6 bytes`, with the size of the data after it. A connection that cannot be read further ends with a `stopped:` line, such as `stopped: no candidate key matches the client's proof; try --password`. |
 | `--client-port`, `--server-port`, `--tracker-port`, `--gconsole-port` | Where each kind of service listens, if not on the default |
 
 ## The audit

@@ -1,5 +1,6 @@
 //! The layouts of a settings blob that the server accepts, built by hand: no
-//! capture has a tracker or allow/deny record, or sections out of order.
+//! capture has an allow/deny record or sections out of order. The tracker
+//! records of `captures/linux-tracker.pcapng` are in `linux_tracker_settings.rs`.
 
 use kdx_proto::msg::chat::ChatRecord;
 use kdx_proto::msg::server_info::{AddressRule, ServerGreeting, ServerSettings, TrackerEntry};

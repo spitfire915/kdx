@@ -150,7 +150,9 @@ admin.
 
 `linux-tracker-<port>.c2s.bin` and `.s2c.bin` are tracker connections from
 `captures/linux-tracker.pcapng`, exported with `--password 'lab-tracker-pw!1'`.
-Port 60698 is a guest, so its key is the empty password's.
+Port 60698 is a guest, so its key is the empty password's. Ports 42252 and
+57100 are the server connections of the admin who adds the tracker and edits
+its groups, exported with `--password 'lab-only-pw!1'` as well.
 `linux-tracker-reg-<frame>.bin` are the server's UDP registrations, as sent; 146
 and 239 match 23 byte for byte.
 
@@ -159,6 +161,8 @@ and 239 match 23 byte for byte.
 | `linux-tracker-60698` | [700 Get Tracker Group List](../../../../docs/protocol/messages/tracker.md#m700)/[701 Tracker Group List](../../../../docs/protocol/messages/tracker.md#m701), [702 Get Tracker Server List](../../../../docs/protocol/messages/tracker.md#m702)/[703 Tracker Server List](../../../../docs/protocol/messages/tracker.md#m703) for General and Chat, [710 Get TrackerServ Settings](../../../../docs/protocol/messages/tracker.md#m710) refused with an 8-byte [1 Status](../../../../docs/protocol/messages/status.md#m1) |
 | `linux-tracker-41900` | admin: [700 Get Tracker Group List](../../../../docs/protocol/messages/tracker.md#m700)/[701 Tracker Group List](../../../../docs/protocol/messages/tracker.md#m701), [710 Get TrackerServ Settings](../../../../docs/protocol/messages/tracker.md#m710)/[711 TrackerServ Settings Info](../../../../docs/protocol/messages/tracker.md#m711) of a fresh tracker, [712 Set TrackerServ Settings](../../../../docs/protocol/messages/tracker.md#m712)/[713 Set TrackerServ Settings Done](../../../../docs/protocol/messages/tracker.md#m713), [720 Get TrackerServ Statistics](../../../../docs/protocol/messages/tracker.md#m720)/[721 TrackerServ Statistics](../../../../docs/protocol/messages/tracker.md#m721) |
 | `linux-tracker-34704` | admin: [107 Server Greeting](../../../../docs/protocol/messages/session.md#m107), [711 TrackerServ Settings Info](../../../../docs/protocol/messages/tracker.md#m711), [712 Set TrackerServ Settings](../../../../docs/protocol/messages/tracker.md#m712) with the new group `Lab`, [701 Tracker Group List](../../../../docs/protocol/messages/tracker.md#m701) with nine groups, [703 Tracker Server List](../../../../docs/protocol/messages/tracker.md#m703) for `Lab` |
+| `linux-tracker-42252` | admin: [171 Server Settings Info](../../../../docs/protocol/messages/administration.md#m171) without a tracker, [172 Set Server Settings](../../../../docs/protocol/messages/administration.md#m172) that adds one |
+| `linux-tracker-57100` | admin: [171 Server Settings Info](../../../../docs/protocol/messages/administration.md#m171) with the tracker, [172 Set Server Settings](../../../../docs/protocol/messages/administration.md#m172) with its groups cut to `Lab` |
 | `linux-tracker-reg-23` | the first registration: users 1, group `Lab, Lab2` |
 | `linux-tracker-reg-78` | users 2 |
 | `linux-tracker-reg-255` | group `Lab`, with two uncleared padding bytes |
