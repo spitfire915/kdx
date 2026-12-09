@@ -227,10 +227,12 @@ impl ChatText {
     pub const HEADER_LEN: usize = 0x0c;
     /// Longest text the server accepts.
     pub const MAX_TEXT_LEN: usize = 0x1000;
-    /// The text is an action: the client typed `/me `, and the receiver renders `* nick text`.
+    /// The text is an action: the client typed `/me `, and the receiver renders `*** nick text`,
+    /// or `*** nick's text` after `/me's`.
     pub const FLAG_ACTION: u16 = 1;
 
-    /// Whether the text is a `/me` action.
+    /// Whether the text is a `/me` action, which the receiver renders as
+    /// `*** nick text`.
     pub const fn is_action(&self) -> bool {
         self.flags & Self::FLAG_ACTION != 0
     }

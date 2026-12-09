@@ -211,12 +211,12 @@ Struct `ChatText` (dynamic):<a id="sChatText"></a>
 |---|---|---|---|---|
 | 0x00 | 4 | `u32` | `chat_id` |  |
 | 0x04 | 4 | `u32` | `user_id` | The server fills in the sender. |
-| 0x08 | 2 | `u16` | `flags` | Probably a `u16` whose value 1 marks an action: Client 1.600 sets it when the user types `/me `, and sends the text without that prefix. <!-- [I] --> The four bytes from 0x08 are `00 00 00 00` in an ordinary line and in its 208. <!-- [O `captures/linux-chat-admin.pcapng` frames 71, 74] --> |
+| 0x08 | 2 | `u16` | `flags` | Bit 0 marks an action. Client 1.600 sets it for `/me text` and `/me's text`, and sends the text without `/me ` or `/me`. It shows an action as `*** nick text` and other text as `<nick> text`. <!-- [S client `FUN_0042c970`, `FUN_0042c360`, `FUN_0042ee50`] --> The four bytes from 0x08 are `00 00 00 00` in an ordinary line and in its [208 Receive Chat Text](#m208). <!-- [O `captures/linux-chat-admin.pcapng` frames 71, 74] --> |
 | 0x0a | 2 | `u8[2]` | `ignored_0a` |  |
 | 0x0c | rest | `str` | `text` | At most 0x1000 bytes. |
 
-The server forwards it as [208 Receive Chat Text](#m208), probably with the same
-flags. <!-- [I] -->
+The server forwards it as [208 Receive Chat Text](#m208), with the same flags.
+<!-- [S `FUN_08058d74`] -->
 `kdx_proto::msg::chat::ChatText::FLAG_ACTION` names the action bit.
 
 ## <a id="m208"></a>208 Receive Chat Text
