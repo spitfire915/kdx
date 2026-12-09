@@ -21,9 +21,12 @@ bytes from the server, with the handshakes. <!-- [O] -->
   `ceil(len/16)` payload blocks. Each block is encrypted separately.
 - **Padding:** before the payload bytes are copied into the last payload block,
   its unused end is filled with `p = txid * 0x41c64e6d + 0x3039`, as repeated
-  32-bit memory words. <!-- [S; O] --> The word is laid down little-endian and
-  in phase with the payload: byte `i` of the padded payload is byte `i mod 4`
-  of `p`. Receivers ignore it.
+  32-bit memory words. <!-- [S; O] --> Each word is in the sender's byte order,
+  in phase with the payload. So from an x86 build, byte `i` of the padded
+  payload is byte `i mod 4` of `p` little-endian. <!-- [O] --> From a PowerPC
+  build, such as Server 1.000 for Mac or Server 1.600 for Mac OS X, it is the
+  same byte of `p` big-endian. <!-- [S `FUN_100604e0`, `FUN_0003c5bc`] -->
+  Receivers ignore it.
 - **Transfer data padding:** Client 1.620 for Linux pads the data after a [417
   Upload File (D)](messages/files.md#m417) header in the same way, with the txid
   of that header. <!-- [O `captures/linux-files.pcapng` frame 47] --> Server
